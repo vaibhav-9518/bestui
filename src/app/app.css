@@ -1,0 +1,97 @@
+.main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f2f5;
+    font-family: Arial, sans-serif;
+}
+
+.transfer-container {
+    display: flex;
+    align-items: center;
+    gap: 100px;
+    position: relative;
+  }
+
+  /* Bank Card Style */
+  .card {
+    width: 150px;
+    height: 90px;
+    background: #2c3e50;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    z-index: 2;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+
+  .card-label {
+    font-size: 12px;
+    margin-top: 5px;
+    color: #bdc3c7;
+  }
+
+  /* Money Note Style */
+  .money-note {
+    width: 60px;
+    height: 30px;
+    background-color: #27ae60;
+    border: 2px solid #1e8449;
+    border-radius: 3px;
+    position: absolute;
+    /* left: 45px; Start position inside Card 1 */
+    offset-path: path('M 0 0 A 100 100 0 0 1 200 0');
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 1;
+    animation: transferMoney 3s infinite ease-in-out;
+  }
+
+  /* Money Transfer Animation */
+  @keyframes transferMoney {
+    0% {
+      /* transform: translateX(0);
+      opacity: 0; */
+      offset-distance: 0%;
+        opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      /* transform: translateX(210px); Card 2 paryant antar */
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+
+  /* Path Line */
+  .path {
+    /* position: absolute;
+    width: 250px;
+    height: 2px;
+    border-top: 2px dashed #95a5a6;
+    z-index: 0;
+    left: 75px; */
+    /*position: absolute;
+    width: 250px;
+    height: 100px;
+    border: 2px dashed #95a5a6;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0; /* Curve Shape *
+    border-bottom: none;
+    z-index: 0;
+    left: 75px;
+    top: -20px; /* Curve var ghenyathi */  
+}
