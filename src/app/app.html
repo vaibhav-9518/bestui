@@ -1,4 +1,63 @@
-   <div class="main">
+ 
+<!-- <div class="main-container" [class.dark-bg]="isOverlayActive()">
+
+  @if(currentStep() === 1){
+<div class="form-card">
+  <h3>Transfer Money</h3>
+  <div class="input-group">
+  <input type="text" [(ngModel)]="debitAccount" placeholder="Enter Debit Account Number">
+  <button (click)="submitDebit()"></button>
+</div>
+  
+</div>
+  }
+
+@if(currentStep() === 2){
+  <div class="form-card">
+  <h3>Transfer Money</h3>
+  <div class="input-group"> 
+    <input type="text" [(ngModel)]="creditAccount" placeholder="Enter Credit Account Number">
+  <button (click)="submitCredit()">send</button>
+</div>
+ 
+</div>
+}
+
+@if(currentStep() === 3 ){}
+<div class="animation-overlay">
+  <div class="animation-content">
+    <p>Transferring notes from sender to reciever</p>
+    <div class="money-animation">
+         </div>
+  </div>
+    </div>
+
+    @if(currentStep() === 4){
+          <div class="success-card">
+            <h2>Transaction Successful</h2>
+            <p>Amount transfer from {{debitAccount}} to {{creditAccount}}</p>
+            <button (click)="currentStep.set(1)">Done</button>
+          </div>
+    }
+
+  </div> -->
+
+
+<div class="main" *ngIf="!showSuccess()" [class.blur-bg]="clickcounter==2">
+  <div class="one same">
+     <div class="debit" *ngIf="debitAccount === ''">{{message_for_debit}}</div>
+  <input type="text" class="debit-input" [(ngModel)]="debitAccount">
+   <div class="cursor" *ngIf="debitAccount === ''"></div>
+    </div>
+  
+    <div class="two same" (click)="for_credit_ui()">
+ <button class="submit" >
+  {{message_for_submit}}
+</button>
+  </div>
+</div>
+
+ <div class="for-loader" *ngIf="clickcounter==2">
  <div class="transfer-container">
   <div class="card">
     <span>Account A</span>
@@ -7,7 +66,7 @@
 
   <div class="money-note">₹</div>
   
-  <div class="path"></div>
+  <!-- <div class="path"></div> -->
 
   <div class="card">
     <span>Account B</span>
@@ -15,3 +74,36 @@
   </div>
 </div>
     </div>
+    
+    <div class="success-wrapper" *ngIf="showSuccess()">
+  <div class="success-card">
+
+    <div class="success-icon">
+      ✓
+    </div>
+
+    <h2>Transaction successful</h2>
+
+    <p>
+      Please rate us our service <br>
+      ⭐⭐⭐⭐⭐
+      
+    </p>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
